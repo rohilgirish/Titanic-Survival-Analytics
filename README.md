@@ -1,45 +1,54 @@
-# Titanic Exploratory Data Analysis (EDA) - Task 2
+# 🚢 Titanic Dataset: Exploratory Data Analysis (EDA)
+### Data Science Internship - Task 2
 
-## Project Overview
-This project performs an Exploratory Data Analysis (EDA) on the Titanic dataset to understand the factors that influenced passenger survival. This is part of the Task 2 assignment for the internship.
+![Banner](https://img.shields.io/badge/Internship-Task--2-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Python-Pandas-Seaborn-Matplotlib-green?style=for-the-badge)
 
-## Dataset
-The dataset used is `Titanic-Dataset.csv`, which contains information about 891 passengers, including:
-- **Survived**: Survival (0 = No, 1 = Yes)
-- **Pclass**: Ticket class (1 = 1st, 2 = 2nd, 3 = 3rd)
-- **Sex**: Passenger gender
-- **Age**: Age in years
-- **SibSp**: # of siblings / spouses aboard the Titanic
-- **Parch**: # of parents / children aboard the Titanic
-- **Fare**: Passenger fare
-- **Embarked**: Port of Embarkation (C = Cherbourg, Q = Queenstown, S = Southampton)
+## 📌 Project Overview
+This repository contains a comprehensive Exploratory Data Analysis (EDA) on the legendary Titanic dataset. As part of my first internship task, I've followed a structured 10-step analytical roadmap to uncover the factors that influenced passenger survival.
 
-## Objective
-- Generate summary statistics.
-- Visualize distributions of numeric and categorical features.
-- Explore correlations between features.
-- Identify patterns and trends related to survival.
+---
 
-## Key Findings
-1. **Gender**: Females had a significantly higher survival rate (~74%) than males (~19%).
-2. **Social Class**: Passengers in 1st Class were much more likely to survive than those in 3rd Class.
-3. **Age**: Children under the age of 5 had a higher survival rate than other age groups.
-4. **Correlations**: Survival is negatively correlated with `Pclass` (higher class equals better survival) and positively correlated with `Fare`.
+## 🛠️ Methodology & Analytical Roadmap
+I followed a professional data science workflow as outlined in the Task 2 guidelines:
 
-## Files in the Repository
-- `Titanic-Dataset.csv`: The raw dataset.
-- `eda.py`: Python script used for the analysis.
-- `plots/`: Directory containing all generated visualizations (Histograms, Boxplots, Correlation Heatmap, etc.).
-- `summary_statistics.csv`: CSV file containing detailed statistical summaries.
+1. **Basic Overview**: Loaded the data and performed an initial audit of the structure.
+2. **Summary Statistics**: Calculated means, medians, and distributions for both numerical and categorical data.
+3. **Missing Values Check**: Identified critical gaps (Age, Cabin) that require handling.
+4. **Distribution Analysis**: Used histograms to visualize data spread and skewness.
+5. **Outlier Detection**: Identified extreme values in `Fare` and `Age` using boxplots.
+6. **Correlation Matrix**: Mapped relationships between variables to find key survival predictors.
+7. **Pairplots**: Visualized multi-dimensional clusters and survival patterns.
+8. **Survival Analysis**: Deep-dive countplots into Gender, Class, and Age survival distributions.
+9. **Key Insights**: Extracted actionable findings (see below).
+10. **Interactive Bonus**: Developed an interactive Plotly chart for dynamic data exploration.
 
-## How to Run
-1. Ensure you have Python installed.
-2. Install dependencies: `pip install pandas matplotlib seaborn`
-3. Run the analysis: `python eda.py`
+---
 
-## Visualizations Preview
-The script generates several plots in the `plots/` folder:
-- `categorical_distributions.png`: Counts of survived, sex, and class.
-- `correlation_matrix.png`: Heatmap showing feature relationships.
-- `survival_by_class_sex.png`: Barplot of survival rates by class and gender.
-- `survival_by_age.png`: Stacked histogram of survival by age.
+## 📌 9. Key Insights (Final Report)
+Based on the analysis, the following core findings were identified:
+
+- ✔ **Gender Priority**: Females had a significantly higher survival rate than males, confirming the maritime protocols of the time.
+- ✔ **Socio-Economic Impact**: Higher class passengers (1st Class) survived more frequently than those in lower classes, reflecting the impact of ticket class on safety access.
+- ✔ **Economic Factor**: Ticket Fare positively correlates with survival, reinforcing the class-based survival trend.
+- ✔ **Demographic Influence**: Age has a weaker overall influence on survival compared to gender and class, though a spike in survival for young children was observed.
+- ✔ **Data Integrity**: The dataset contains significant missing values in the `Age` and `Cabin` columns, which are critical for future feature engineering.
+- ✔ **Outliers**: The `Fare` feature is highly skewed with extreme outliers reaching up to $512, which may require scaling.
+
+---
+
+## 🚀 10. Interactive Visualization (Bonus)
+I have included an interactive **Plotly** visualization to allow for deeper data exploration.
+- **File**: `plots/10_interactive_age_survival.html`
+- **Utility**: This interactive histogram allows users to hover, zoom, and filter data by age and survival status dynamically in any web browser.
+
+---
+
+## 📂 Repository Structure
+- `Titanic-Dataset.csv` : Raw data source.
+- `eda.py` : The full analysis pipeline script following the 10-step guide.
+- `plots/` : High-resolution exports (Histograms, Boxplots, Heatmaps) and the Interactive HTML.
+- `summary_statistics.csv` : Detailed numerical overview for quick reference.
+
+---
+*Created with passion as part of my internship journey. Ready for Task 3: Predictive Modeling!*

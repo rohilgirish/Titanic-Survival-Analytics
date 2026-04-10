@@ -2,106 +2,99 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
+import plotly.express as px
 import os
 
-# Set aesthetic style
-sns.set_theme(style="whitegrid", palette="muted")
-plt.rcParams['figure.figsize'] = (12, 8)
-plt.rcParams['font.size'] = 12
+# Set aesthetic style for Seaborn/Matplotlib
+sns.set_theme(style="whitegrid")
 
-def perform_eda(file_path):
-    print(f"Loading data from {file_path}...")
+def perform_comprehensive_eda(file_path):
+    print("Starting Step 1: Basic Overview of Data...")
     df = pd.read_csv(file_path)
-    
-    # 1. Basic Info and Summary Statistics
-    print("\n--- Summary Statistics ---")
-    summary_stats = df.describe()
-    print(summary_stats)
-    summary_stats.to_csv('plots/summary_statistics.csv')
-    
-    print("\n--- Missing Values ---")
-    missing_values = df.isnull().sum()
-    print(missing_values[missing_values > 0])
-    
-    # 2. Distribution of Numeric Features
-    print("\nGenerating Histograms and Boxplots...")
-    numeric_features = ['Age', 'Fare', 'SibSp', 'Parch']
-    
-    for feat in numeric_features:
-        fig, axes = plt.subplots(1, 2, figsize=(15, 5))
-        
-        # Histogram
-        sns.histplot(df[feat].dropna(), kde=True, ax=axes[0], color='skyblue')
-        axes[0].set_title(f'Distribution of {feat}')
-        
-        # Boxplot
-        sns.boxplot(x=df[feat], ax=axes[1], color='lightcoral')
-        axes[1].set_title(f'Boxplot of {feat}')
-        
-        plt.tight_layout()
-        plt.savefig(f'plots/{feat.lower()}_distribution.png')
-        plt.close()
+    print("\n--- Basic Info ---")
+    print(df.info())
+    print("\n--- First 5 Rows ---")
+    print(df.head())
 
-    # 3. Categorical Feature Distributions
-    print("Generating categorical count plots...")
-    cat_features = ['Survived', 'Pclass', 'Sex', 'Embarked']
-    
-    fig, axes = plt.subplots(2, 2, figsize=(15, 12))
-    axes = axes.flatten()
-    
-    for i, feat in enumerate(cat_features):
-        sns.countplot(data=df, x=feat, ax=axes[i], palette='viridis')
-        axes[i].set_title(f'Count of {feat}')
-        
-        # Add percentages on top of bars
-        total = len(df[feat].dropna())
-        for p in axes[i].patches:
-            percentage = '{:.1f}%'.format(100 * p.get_height()/total)
-            x = p.get_x() + p.get_width() / 2 - 0.05
-            y = p.get_y() + p.get_height() + 0.5
-            axes[i].annotate(percentage, (x, y), size=12)
+    print("\nStarting Step 2: Summary Statistics...")
+    print("\n--- Numerical Summary ---")
+    print(df.describe())
+    print("\n--- Categorical Summary ---")
+    print(df.describe(include='object'))
 
-    plt.tight_layout()
-    plt.savefig('plots/categorical_distributions.png')
+    print("\nStarting Step 3: Missing Values Check...")
+    missing = df.isnull().sum()
+    print(missing[missing > 0])
+
+    # Ensure plots directory exists
+    if not os.path.exists('plots'):
+        os.makedirs('plots')
+
+    print("\nStarting Step 4: Histograms (Distribution)...")
+    df.hist(figsize=(12,10), color='teal', edgecolor='black')
+    plt.suptitle("Feature Distributions", fontsize=16)
+    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    plt.savefig('plots/04_histograms.png')
     plt.close()
 
-    # 4. Feature Relationships (Correlation Matrix)
-    print("Generating Correlation Matrix...")
-    # Select only numeric columns for correlation
-    numeric_df = df.select_dtypes(include=[np.number])
-    corr_matrix = numeric_df.corr()
-    
-    plt.figure(figsize=(10, 8))
-    sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', fmt=".2f", linewidths=0.5)
-    plt.title('Correlation Matrix of Numeric Features')
-    plt.savefig('plots/correlation_matrix.png')
+    print("\nStarting Step 5: Boxplots (Outlier Detection)...")
+    plt.figure(figsize=(10,6))
+    sns.boxplot(data=df[['Age','Fare']], palette="Set2")
+    plt.title("Outlier Detection: Age and Fare")
+    plt.savefig('plots/05_boxplots.png')
     plt.close()
 
-    # 5. Survival Analysis (Inferences)
-    print("Generating Survival Analysis plots...")
-    
-    # Survival by Sex and Class
-    plt.figure(figsize=(10, 6))
-    sns.barplot(data=df, x='Pclass', y='Survived', hue='Sex')
-    plt.title('Survival Rate by Class and Sex')
-    plt.savefig('plots/survival_by_class_sex.png')
+    print("\nStarting Step 6: Correlation Matrix...")
+    plt.figure(figsize=(10,6))
+    sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm', fmt=".2f")
+    plt.title("Correlation Matrix")
+    plt.savefig('plots/06_correlation_heatmap.png')
     plt.close()
 
-    # Survival by Age
-    plt.figure(figsize=(12, 6))
-    sns.histplot(data=df, x='Age', hue='Survived', multiple='stack', kde=True)
-    plt.title('Survival Distribution by Age')
-    plt.savefig('plots/survival_by_age.png')
-    plt.close()
-    
-    # 6. Pairplot for overall relationships
-    print("Generating Pairplot (this may take a moment)...")
-    pair_df = df[['Survived', 'Pclass', 'Sex', 'Age', 'Fare']].dropna()
-    sns.pairplot(pair_df, hue='Survived', palette='husl', diag_kind='kde')
-    plt.savefig('plots/pairplot.png')
+    print("\nStarting Step 7: Pairplot (Feature Relationships)...")
+    pair_plot = sns.pairplot(df[['Survived','Pclass','Age','Fare']], hue='Survived', palette='husl')
+    pair_plot.savefig('plots/07_pairplot.png')
     plt.close()
 
-    print("\nEDA Completed! Results saved in 'plots' folder.")
+    print("\nStarting Step 8: Survival Analysis...")
+    # 8a. Survival Count
+    plt.figure(figsize=(6,4))
+    sns.countplot(x='Survived', data=df, palette='viridis')
+    plt.title("Overall Survival Count (0=No, 1=Yes)")
+    plt.savefig('plots/08a_survival_count.png')
+    plt.close()
+
+    # 8b. Survival by Gender
+    plt.figure(figsize=(8,5))
+    sns.countplot(x='Sex', hue='Survived', data=df, palette='magma')
+    plt.title("Survival by Gender")
+    plt.savefig('plots/08b_survival_by_gender.png')
+    plt.close()
+
+    # 8c. Survival by Class
+    plt.figure(figsize=(8,5))
+    sns.countplot(x='Pclass', hue='Survived', data=df, palette='cubehelix')
+    plt.title("Survival by Ticket Class")
+    plt.savefig('plots/08c_survival_by_class.png')
+    plt.close()
+
+    # 8d. Age Distribution by Survival
+    plt.figure(figsize=(10,6))
+    sns.histplot(data=df, x='Age', hue='Survived', kde=True, palette='cool', multiple="stack")
+    plt.title("Age Distribution by Survival Status")
+    plt.savefig('plots/08d_age_survival_dist.png')
+    plt.close()
+
+    print("\nStarting Step 10: Plotly Interactive Bonus...")
+    fig = px.histogram(df, x="Age", color="Survived", 
+                       title="Interactive: Age vs Survival",
+                       labels={"Survived": "Survived (1=Yes)"},
+                       marginal="box", # Adds boxplot on top
+                       template="plotly_dark")
+    fig.write_html("plots/10_interactive_age_survival.html")
+    print("Done! Plotly chart saved as 'plots/10_interactive_age_survival.html'")
+
+    print("\nEDA Completed! All artifacts are in the 'plots/' folder.")
 
 if __name__ == "__main__":
-    perform_eda('Titanic-Dataset.csv')
+    perform_comprehensive_eda('Titanic-Dataset.csv')
