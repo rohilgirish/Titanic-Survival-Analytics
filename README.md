@@ -39,7 +39,7 @@ Based on the analysis, the following core findings were identified:
 
 ## 🚀 10. Interactive Visualization (Bonus)
 I have included an interactive **Plotly** visualization to allow for deeper data exploration.
-- **File**: `plots/10_interactive_age_survival.html`
+- **File**: `plots/9_interactive_age_survival.html`
 - **Utility**: This interactive histogram allows users to hover, zoom, and filter data by age and survival status dynamically in any web browser.
 
 ---
@@ -47,7 +47,7 @@ I have included an interactive **Plotly** visualization to allow for deeper data
 ## 📂 Repository Structure
 - `Titanic-Dataset.csv` : Raw data source.
 - `eda.py` : The full analysis pipeline script following the 10-step guide.
-- `plots/` : High-resolution exports (Histograms, Boxplots, Heatmaps) and the Interactive HTML.
+- `plots/` : High-resolution exports (Numbered 1-8) and the Interactive HTML (Numbered 9).
 - `summary_statistics.csv` : Detailed numerical overview for quick reference.
 
 ---
