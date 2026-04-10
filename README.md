@@ -1,14 +1,14 @@
-#  Titanic: Exploratory Data Analysis (EDA)
+# Titanic: Exploratory Data Analysis (EDA)
+### Data Science Internship - Task 2
 
-
-## 📌 Overview
+## Overview
 Exploratory Data Analysis (EDA) is the most crucial step before any modeling. It is the process of performing initial investigations on data to discover patterns, spot anomalies, and test hypotheses using summary statistics and graphical representations. 
 
 This project demonstrates a meticulous, structured approach to understanding the legendary Titanic dataset. By analyzing demographic and socio-economic variables, we uncover the underlying factors that determined survival on that fateful night in 1912.
 
 ---
 
-## 📊 Dataset Description
+## Dataset Description
 The Titanic dataset contains records of 891 passengers. The objective is to analyze features that have the strongest correlation with survival.
 
 | Column | Data Type | Description |
@@ -25,7 +25,7 @@ The Titanic dataset contains records of 891 passengers. The objective is to anal
 
 ---
 
-## 🛠️ Tools and Libraries
+## Tools and Libraries
 | Library | Purpose |
 | :--- | :--- |
 | **Python 3.x** | Core programming language |
@@ -37,7 +37,7 @@ The Titanic dataset contains records of 891 passengers. The objective is to anal
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 ```text
 Task-2/
 |-- Titanic-Dataset.csv        # Raw dataset
@@ -53,7 +53,7 @@ Task-2/
 
 ---
 
-## ⚙️ Code Architecture
+## Code Architecture
 The `eda.py` script is organized into 10 logical milestones following professional standards for readability and modularity.
 
 | Milestone | Function | Description |
@@ -67,7 +67,7 @@ The `eda.py` script is organized into 10 logical milestones following profession
 
 ---
 
-## 🔍 Analytical Steps & Insights
+## Analytical Steps & Insights
 
 ### Step 1 — Summary Statistics & Data Health
 The data was audited for skewness and central tendency.
@@ -91,23 +91,23 @@ A heatmap was generated to identify how features move together, confirming that 
 
 ---
 
-## 📌 Key Insights (Final Report)
-- ✔ **Gender Priority**: Females had a significantly higher survival rate than males.
-- ✔ **Socio-Economic Impact**: Higher class passengers survived more frequently.
-- ✔ **Economic Factor**: Ticket Fare positively correlates with survival.
-- ✔ **Demographic Influence**: Age has a weaker influence than gender/class.
-- ✔ **Data Integrity**: Significant missing values in `Age` and `Cabin` need attention.
-- ✔ **Outliers**: `Fare` is highly skewed with extreme outliers reaching £512.
+## Key Insights (Final Report)
+- **Gender Priority**: Females had a significantly higher survival rate than males.
+- **Socio-Economic Impact**: Higher class passengers survived more frequently.
+- **Economic Factor**: Ticket Fare positively correlates with survival.
+- **Demographic Influence**: Age has a weaker influence than gender/class.
+- **Data Integrity**: Significant missing values in `Age` and `Cabin` need attention.
+- **Outliers**: `Fare` is highly skewed with extreme outliers reaching £512.
 
 ---
 
-## 🚀 Interactive Visualization (Bonus)
+## Interactive Visualization (Bonus)
 The project includes a **Plotly Interactive Histogram** (`plots/9_interactive_age_survival.html`). 
-*   **Why interactive?** It allows for granular exploration—users can zoom into specific age brackets (e.g., infants vs. elderly) and hover to see exact survival counts that are often lost in static images.
+*   **Why interactive?** It allows for granular exploration—users can zoom into specific age brackets (e.g., infants vs. elderly).
 
 ---
 
-## 🧠 Key Concepts Applied
+## Key Concepts Applied
 1.  **Central Tendency (Median vs Mean)**: Used median to interpret skewed "Fare" data as it is more robust to outliers.
 2.  **Dispersion Audit**: Used Boxplots to visualize the Interquartile Range (IQR) and identify data anomalies.
 3.  **Bivariate Correlation**: Using heatmaps to avoid "Multicollinearity" in future modeling phases.
