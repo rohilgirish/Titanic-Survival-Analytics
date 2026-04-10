@@ -1,54 +1,117 @@
-# 🚢 Titanic Dataset: Exploratory Data Analysis (EDA)
-### Data Science Internship - Task 2
+#  Titanic: Exploratory Data Analysis (EDA)
 
-![Banner](https://img.shields.io/badge/Internship-Task--2-blue?style=for-the-badge)
-![Tools](https://img.shields.io/badge/Python-Pandas-Seaborn-Matplotlib-green?style=for-the-badge)
 
-## 📌 Project Overview
-This repository contains a comprehensive Exploratory Data Analysis (EDA) on the legendary Titanic dataset. As part of my first internship task, I've followed a structured 10-step analytical roadmap to uncover the factors that influenced passenger survival.
+## 📌 Overview
+Exploratory Data Analysis (EDA) is the most crucial step before any modeling. It is the process of performing initial investigations on data to discover patterns, spot anomalies, and test hypotheses using summary statistics and graphical representations. 
 
----
-
-## 🛠️ Methodology & Analytical Roadmap
-I followed a professional data science workflow as outlined in the Task 2 guidelines:
-
-1. **Basic Overview**: Loaded the data and performed an initial audit of the structure.
-2. **Summary Statistics**: Calculated means, medians, and distributions for both numerical and categorical data.
-3. **Missing Values Check**: Identified critical gaps (Age, Cabin) that require handling.
-4. **Distribution Analysis**: Used histograms to visualize data spread and skewness.
-5. **Outlier Detection**: Identified extreme values in `Fare` and `Age` using boxplots.
-6. **Correlation Matrix**: Mapped relationships between variables to find key survival predictors.
-7. **Pairplots**: Visualized multi-dimensional clusters and survival patterns.
-8. **Survival Analysis**: Deep-dive countplots into Gender, Class, and Age survival distributions.
-9. **Key Insights**: Extracted actionable findings (see below).
-10. **Interactive Bonus**: Developed an interactive Plotly chart for dynamic data exploration.
+This project demonstrates a meticulous, structured approach to understanding the legendary Titanic dataset. By analyzing demographic and socio-economic variables, we uncover the underlying factors that determined survival on that fateful night in 1912.
 
 ---
 
-## 📌 9. Key Insights (Final Report)
-Based on the analysis, the following core findings were identified:
+## 📊 Dataset Description
+The Titanic dataset contains records of 891 passengers. The objective is to analyze features that have the strongest correlation with survival.
 
-- ✔ **Gender Priority**: Females had a significantly higher survival rate than males, confirming the maritime protocols of the time.
-- ✔ **Socio-Economic Impact**: Higher class passengers (1st Class) survived more frequently than those in lower classes, reflecting the impact of ticket class on safety access.
-- ✔ **Economic Factor**: Ticket Fare positively correlates with survival, reinforcing the class-based survival trend.
-- ✔ **Demographic Influence**: Age has a weaker overall influence on survival compared to gender and class, though a spike in survival for young children was observed.
-- ✔ **Data Integrity**: The dataset contains significant missing values in the `Age` and `Cabin` columns, which are critical for future feature engineering.
-- ✔ **Outliers**: The `Fare` feature is highly skewed with extreme outliers reaching up to $512, which may require scaling.
-
----
-
-## 🚀 10. Interactive Visualization (Bonus)
-I have included an interactive **Plotly** visualization to allow for deeper data exploration.
-- **File**: `plots/9_interactive_age_survival.html`
-- **Utility**: This interactive histogram allows users to hover, zoom, and filter data by age and survival status dynamically in any web browser.
+| Column | Data Type | Description |
+| :--- | :--- | :--- |
+| **PassengerId** | Integer | Unique identifier per passenger |
+| **Survived** | Integer | Target variable (0 = No, 1 = Yes) |
+| **Pclass** | Integer | Ticket class (1 = 1st, 2 = 2nd, 3 = 3rd) |
+| **Sex** | String | Gender of the passenger |
+| **Age** | Float | Age in years |
+| **SibSp** | Integer | # of siblings / spouses aboard |
+| **Parch** | Integer | # of parents / children aboard |
+| **Fare** | Float | Fare paid in British pounds |
+| **Embarked** | String | Port of embarkation (C, Q, S) |
 
 ---
 
-## 📂 Repository Structure
-- `Titanic-Dataset.csv` : Raw data source.
-- `eda.py` : The full analysis pipeline script following the 10-step guide.
-- `plots/` : High-resolution exports (Numbered 1-8) and the Interactive HTML (Numbered 9).
-- `summary_statistics.csv` : Detailed numerical overview for quick reference.
+## 🛠️ Tools and Libraries
+| Library | Purpose |
+| :--- | :--- |
+| **Python 3.x** | Core programming language |
+| **pandas** | Data manipulation and summary statistics |
+| **numpy** | Numerical computing |
+| **matplotlib** | Fundamental data visualization |
+| **seaborn** | Advanced statistical visualization |
+| **plotly** | Interactive data exploration |
 
 ---
-*Created with passion as part of my internship journey. Ready for Task 3: Predictive Modeling!*
+
+## 📁 Project Structure
+```text
+Task-2/
+|-- Titanic-Dataset.csv        # Raw dataset
+|-- eda.py                     # Main analysis script
+|-- README.md                  # Professional documentation
+|-- plots/                     # Generated Visualizations
+    |-- 1_histograms.png       # Feature distributions
+    |-- 2_boxplots.png         # Outlier detection
+    |-- 3_heatmap.png          # Correlation matrix
+    |-- ...                    # Categorical analysis plots
+    |-- 9_interactive.html     # Plotly interactive bonus
+```
+
+---
+
+## ⚙️ Code Architecture
+The `eda.py` script is organized into 10 logical milestones following professional standards for readability and modularity.
+
+| Milestone | Function | Description |
+| :--- | :--- | :--- |
+| **1** | `load_data()` | Ingestion and initial `head()` / `info()` audit. |
+| **2 & 3** | `summary_stats()` | Numerical and categorical summary statistics & null check. |
+| **4 & 5** | `plot_univariate()` | Feature distributions and outlier detection (Boxplots). |
+| **6 & 7** | `plot_multivariate()` | Heatmap and Pairplots for feature inter-dependencies. |
+| **8** | `plot_survival_analysis()` | Consolidated 2x2 grid of survival drivers (Sex, Class, Age). |
+| **10** | `plotly_interactive()` | Generation of an interactive HTML report. |
+
+---
+
+## 🔍 Analytical Steps & Insights
+
+### Step 1 — Summary Statistics & Data Health
+The data was audited for skewness and central tendency.
+*   **Fare**: Highly right-skewed with a median of £14.45 but a max of £512.
+*   **Missing Values**: Identified 177 missing entries in `Age` and 687 in `Cabin`.
+
+### Step 2 — Univariate Analysis (Distributions & Outliers)
+We used histograms and boxplots to visualize the spread and detect anomalies. 
+```python
+df.hist(figsize=(12,10), color='teal', edgecolor='black')
+```
+*   **Insight**: Most passengers were in the 20-40 age range. Boxplots confirmed significant outliers in the `Fare` column.
+
+### Step 3 — Survival Driver Analysis
+We utilized a consolidated 2x2 grid of charts to compare features against survival.
+*   **Gender Driver**: A stark contrast was found—Females survived at a drastically higher rate (~74%) than males (~19%).
+*   **Class Driver**: 1st Class passengers had a significantly higher survival probability.
+
+### Step 4 — Correlation Mapping
+A heatmap was generated to identify how features move together, confirming that socio-economic status (Class/Fare) and Gender are the strongest predictors.
+
+---
+
+## 📌 Key Insights (Final Report)
+- ✔ **Gender Priority**: Females had a significantly higher survival rate than males.
+- ✔ **Socio-Economic Impact**: Higher class passengers survived more frequently.
+- ✔ **Economic Factor**: Ticket Fare positively correlates with survival.
+- ✔ **Demographic Influence**: Age has a weaker influence than gender/class.
+- ✔ **Data Integrity**: Significant missing values in `Age` and `Cabin` need attention.
+- ✔ **Outliers**: `Fare` is highly skewed with extreme outliers reaching £512.
+
+---
+
+## 🚀 Interactive Visualization (Bonus)
+The project includes a **Plotly Interactive Histogram** (`plots/9_interactive_age_survival.html`). 
+*   **Why interactive?** It allows for granular exploration—users can zoom into specific age brackets (e.g., infants vs. elderly) and hover to see exact survival counts that are often lost in static images.
+
+---
+
+## 🧠 Key Concepts Applied
+1.  **Central Tendency (Median vs Mean)**: Used median to interpret skewed "Fare" data as it is more robust to outliers.
+2.  **Dispersion Audit**: Used Boxplots to visualize the Interquartile Range (IQR) and identify data anomalies.
+3.  **Bivariate Correlation**: Using heatmaps to avoid "Multicollinearity" in future modeling phases.
+4.  **Data Visualization Literacy**: Choosing appropriate charts (Histograms for continuous data, Countplots for categorical).
+
+---
+*Developed as part of my Internship Journey. Ready for Task 3: Predictive Modeling!*
