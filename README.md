@@ -1,5 +1,6 @@
-# Titanic: Exploratory Data Analysis (EDA)
-### Data Science Internship - Task 2
+# Exploratory Data Analysis (EDA)
+## Dataset: Titanic Passenger Survival Dataset
+### Titanic: Exploratory Data Analysis (EDA)
 
 ## Overview
 Exploratory Data Analysis (EDA) is the most crucial step before any modeling. It is the process of performing initial investigations on data to discover patterns, spot anomalies, and test hypotheses using summary statistics and graphical representations. 
@@ -63,21 +64,21 @@ The `eda.py` script is organized into logical milestones following professional 
 
 ## Analytical Steps & Insights
 
-### Step 1 — Summary Statistics & Data Health
+### 1 — Summary Statistics & Data Health
 The data was audited for skewness and central tendency.
 - **Fare**: Highly right-skewed with a median of £14.45 but a max of £512.
 - **Missing Values**: Identified 177 missing entries in **Age** and 687 in **Cabin**.
 
-### Step 2 — Univariate Analysis (Distributions & Outliers)
+### 2 — Univariate Analysis (Distributions & Outliers)
 We used histograms and boxplots to visualize the spread and detect anomalies. 
 - **Insight**: Most passengers were in the 20-40 age range. Boxplots confirmed significant outliers in the **Fare** column.
 
-### Step 3 — Survival Driver Analysis
+### 3 — Survival Driver Analysis
 We utilized a consolidated 2x2 grid of charts to compare features against survival.
 - **Gender Driver**: Females survived at a drastically higher rate (~74%) than males (~19%).
 - **Class Driver**: 1st Class passengers had a significantly higher survival probability.
 
-### Step 4 — Correlation Mapping
+### 4 — Correlation Mapping
 A heatmap confirmed that socio-economic status (Class/Fare) and Gender are the strongest predictors.
 
 ---
@@ -112,7 +113,7 @@ These features will be prioritized for feature engineering and model optimizatio
 
 ---
 
-## Interactive Visualization (Bonus)
+## Interactive Visualization 
 The project includes a **Plotly Interactive Histogram** (`plots/9_interactive_age_survival.html`). 
 - **Utility**: Allows for granular exploration—users can zoom into specific age brackets (e.g., infants vs. elderly).
 
@@ -130,4 +131,4 @@ The project includes a **Plotly Interactive Histogram** (`plots/9_interactive_ag
 Survival on the Titanic was not random—it followed a structured pattern driven by socio-economic status, gender norms, and access to resources.
 
 ---
-*Developed as part of my Internship Journey. Ready for Task 3: Predictive Modeling!*
+
