@@ -1,6 +1,5 @@
 # Exploratory Data Analysis (EDA)
 ## Dataset: Titanic Passenger Survival Dataset
-### Titanic: Exploratory Data Analysis (EDA)
 
 ## Overview
 Exploratory Data Analysis (EDA) is the most crucial step before any modeling. It is the process of performing initial investigations on data to discover patterns, spot anomalies, and test hypotheses using summary statistics and graphical representations. 
